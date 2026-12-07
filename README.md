@@ -116,6 +116,14 @@ npm run dev
 
 The frontend is available at http://localhost:5173. Vite proxies `/api` requests to the local backend on port 8000.
 
+On Windows, after installing the backend and frontend dependencies, run both development servers from the repository root with:
+
+```powershell
+.\run-dev.ps1
+```
+
+The script opens a separate PowerShell window for each server, runs the database migrations, and overrides `DATABASE_URL` for the backend process to use local SQLite (`backend/jobgap.db`). It does not change `backend/.env`; existing cloud database users and data are not copied locally. Register a local account the first time you use the app.
+
 ---
 
 ## Local Development

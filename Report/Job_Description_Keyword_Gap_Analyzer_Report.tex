@@ -1,0 +1,1463 @@
+% Job Description Keyword Gap Analyzer - project report.
+% This source intentionally starts at DECLARATION; the title and certificate
+% pages (the first two pages in the supplied example) are omitted.
+%
+% Compile from this directory:
+%   pdflatex Job_Description_Keyword_Gap_Analyzer_Report.tex
+%   pdflatex Job_Description_Keyword_Gap_Analyzer_Report.tex
+%
+% Optional screenshots can be placed in Report/screenshots/ using the file
+% names passed to \ScreenshotSlot below. Missing screenshots remain visible,
+% correctly sized placeholders, so this source compiles without image files.
+
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=1.25in,right=1in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{etoolbox}
+
+\onehalfspacing
+\setlength{\parindent}{0.3in}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=0.32in,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=0.38in,itemsep=3pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+
+\titleformat{\chapter}[display]
+  {\centering\bfseries\Large}
+  {CHAPTER \thechapter}
+  {0.4em}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-12pt}{18pt}
+\titleformat{\section}{\bfseries\large}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Job Description Keyword Gap Analyzer}
+\fancyhead[R]{\small Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\small Job Description Keyword Gap Analyzer}
+  \fancyhead[R]{\small Project Report}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\newcommand{\ReportPage}{\clearpage}
+\newcommand{\placeholder}[2]{%
+  \begin{center}
+    \fbox{\begin{minipage}[c][#1][c]{0.91\linewidth}
+      \centering\large\textbf{SCREENSHOT PLACEHOLDER}\\[8pt]
+      \normalsize #2\\[8pt]
+      \small Replace this box with a genuine screenshot from the running project.
+    \end{minipage}}
+  \end{center}
+}
+\newcommand{\ScreenshotSlot}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.94\linewidth,height=0.56\textheight,keepaspectratio]{#1}
+    }{%
+      \placeholder{0.52\textheight}{#3}
+    }
+    \caption{#2}
+    \label{#4}
+  \end{figure}
+}
+\newcommand{\ResearchSummary}[5]{%
+  \ReportPage
+  \section{Research Article -- #1: #2}
+  \subsection{Problem Statement}
+  #3
+  \subsection{Methodology}
+  #4
+  \subsection{Outcomes and Relevance}
+  #5
+}
+\newcommand{\TestRow}[4]{#1 & #2 & #3 & #4\\\hline}
+
+\begin{document}
+\pagenumbering{roman}
+
+% The first two pages (title page and certificate) are intentionally omitted.
+\chapter*{DECLARATION}
+\addcontentsline{toc}{chapter}{Declaration}
+We hereby declare that the project report entitled \textbf{``Job Description
+Keyword Gap Analyzer''} is a record of the project work carried out by the
+undersigned students of the Department of Computer Science and Engineering,
+Ghousia Institute of Technology for Women, Bengaluru, in partial fulfillment
+of the requirements for the award of the Bachelor of Engineering degree of
+Visvesvaraya Technological University, Belagavi.
+
+We declare that the implementation details, test observations and limitations
+described in this report are based on the project source available at the time
+of preparation. Research works cited in the literature survey are credited to
+their authors. We have not represented hypothetical score examples as
+measurements, nor described the application as a hiring decision system.
+
+\vspace{0.45in}
+\noindent Student 1: \rule{2.8in}{0.4pt}\hfill Register No.: \rule{1.25in}{0.4pt}
+
+\vspace{0.28in}
+\noindent Student 2: \rule{2.8in}{0.4pt}\hfill Register No.: \rule{1.25in}{0.4pt}
+
+\vspace{0.28in}
+\noindent Student 3: \rule{2.8in}{0.4pt}\hfill Register No.: \rule{1.25in}{0.4pt}
+
+\vspace{0.28in}
+\noindent Student 4: \rule{2.8in}{0.4pt}\hfill Register No.: \rule{1.25in}{0.4pt}
+
+\vspace{0.5in}
+\noindent Place: Bengaluru \hfill Date: \rule{1.5in}{0.4pt}
+
+\ReportPage
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+We express our sincere gratitude to the management of Ghousia Institute of
+Technology for Women and the Department of Computer Science and Engineering
+for providing the academic environment and facilities required to undertake
+this project.
+
+We thank our project guide, whose name and designation are to be entered by
+the student team, for guidance, feedback and encouragement during requirement
+analysis, design, implementation and testing. We also thank the Head of the
+Department, faculty members, laboratory staff and classmates who offered
+suggestions during the development of the Job Description Keyword Gap
+Analyzer.
+
+Finally, we thank our families for their continued support. The student team
+should personalize this acknowledgement with the names and contributions of
+the people it wishes to recognize before academic submission.
+
+\vspace{0.5in}
+\begin{flushright}
+Project Team\\
+Department of Computer Science and Engineering\\
+Ghousia Institute of Technology for Women
+\end{flushright}
+
+\ReportPage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+Recruitment systems commonly screen resumes against job descriptions, while
+applicants often have limited visibility into which requirements are present
+in a resume and which are not. The Job Description Keyword Gap Analyzer is a
+web-based resume-intelligence application designed to make that comparison
+more understandable. A user can create an account, upload a resume, save job
+descriptions and request an analysis. The backend extracts text from supported
+documents and uses a hosted Groq language-model endpoint to identify resume
+and job keywords, estimate semantic similarity, classify matched or missing
+terms and generate suggestions. A composite job-match score combines semantic
+similarity with weighted keyword coverage. An independent Applicant Tracking
+System (ATS) compatibility report evaluates extracted text, meaningful
+content, contact information, common resume sections and text quality.
+
+The application is implemented with a React 18 and Vite frontend and a FastAPI
+backend. SQLAlchemy provides asynchronous persistence, with SQLite for local
+development and PostgreSQL-compatible configuration. JWT authentication
+protects user-specific records, and PDF/DOCX parsing is performed on the
+backend. Additional implemented areas include role recommendations, public
+job-board search links, AI-assisted cover-letter drafting and an application
+tracker.
+
+The report presents the project requirements, literature context, system
+design, implementation, tests and user-interface screenshot locations. The
+frontend production build completed successfully in the inspected
+environment. The backend test run reported 160 passed tests and 9 asynchronous
+cover-letter tests that could not execute because an async pytest plugin was
+not installed. Scores are decision-support indicators only: they are not a
+probability of employment, a guarantee of employer ATS behavior or a
+replacement for human review.
+
+\noindent\textbf{Keywords:} resume analysis, job description, keyword gap,
+semantic similarity, ATS compatibility, FastAPI, React, Groq.
+
+\ReportPage
+\tableofcontents
+\ReportPage
+\listoffigures
+\ReportPage
+\listoftables
+
+\pagenumbering{arabic}
+
+% --------------------------------------------------------------------------
+\chapter{Introduction}
+\section{Overview}
+A resume summarizes a candidate's experience and skills, whereas a job
+description expresses an employer's needs in role-specific language. The two
+documents can describe similar capabilities with different terms. A manual
+comparison therefore requires repeated reading, skill identification and
+judgment about which requirements are most important. Applicants may overlook
+terms, while simple word-count tools can overstate matches between related but
+distinct technologies.
+
+The Job Description Keyword Gap Analyzer provides a structured workflow for
+comparing a user's resume with a selected job description. It extracts
+document text, requests a structured language-model analysis, normalizes
+keyword results and presents matched terms, missing terms, scores and
+suggestions. It also checks whether the extracted resume text contains common
+signals associated with machine readability.
+
+The project is a decision-support application for candidates. It does not
+screen applicants on behalf of employers, make hiring decisions or predict
+whether a person will be selected. A score summarizes configured checks; it
+must be interpreted together with the underlying evidence and limitations.
+
+\ReportPage
+\section{Problem Statement}
+Applicants frequently have no consistent, explainable way to compare their
+resume with the requirements of a specific job. Manual comparison is
+time-consuming and may miss synonyms or misunderstand a posting's required
+and preferred skills. Exact string matching can fail when equivalent
+expressions differ, while permissive semantic matching can incorrectly
+conflate similar skills. In addition, the relevance of a resume to a role is
+not the same as the ease with which an automated system can parse its text.
+
+The problem addressed by this project is to develop an authenticated web
+application that accepts resume and job-description text, identifies
+potential skill overlap and gaps, communicates how a score is formed, and
+reports a separate text-based ATS compatibility assessment. The system must
+also maintain user-owned records and make its dependence on hosted AI and
+external services clear.
+
+\subsection{Project Need}
+The intended user needs one place to manage resumes and job postings, inspect
+analysis history, understand which terms are absent from the resume and track
+subsequent applications. A useful report should avoid presenting a single
+opaque number. It should show evidence, distinguish match types, provide
+actionable suggestions and clearly state what the analysis cannot measure.
+
+\ReportPage
+\section{Objectives}
+\begin{enumerate}
+  \item Provide registration, login, token refresh, profile maintenance and
+        password-reset workflows.
+  \item Accept resume files, validate supported formats and extract usable text.
+  \item Allow users to create, reuse, update and remove job descriptions.
+  \item Analyze an owned resume against an owned job description.
+  \item Return normalized resume/job keywords, matched and missing terms,
+        semantic similarity and suggestions.
+  \item Calculate job-match score components transparently and keep ATS
+        compatibility separate from job matching.
+  \item Provide grounded role recommendations and links to public job-board
+        searches without fabricating vacancy details.
+  \item Support cover-letter drafting and a personal job-application tracker.
+  \item Persist user-specific records and provide dashboards, analysis history
+        and detailed results.
+\end{enumerate}
+
+\subsection{Success Criteria}
+The project is considered functionally successful when a user can authenticate,
+upload a supported resume, save a job description, request an analysis, review
+its component results and manage follow-up application information. The
+backend should reject invalid inputs explicitly, keep records scoped to the
+authenticated user and avoid representing recommendations as verified live
+vacancies.
+
+\ReportPage
+\section{Scope}
+The implementation includes a React single-page application, a versioned
+FastAPI backend, asynchronous database access, document parsing, hosted AI
+analysis, JWT-protected APIs and focused backend tests. The local development
+database is SQLite. Configuration supports PostgreSQL connection URLs. The
+hosted Groq service is required for language-model analysis and cover-letter
+generation; SMTP configuration is required for email-based password recovery.
+
+Resume/job analysis uses extracted text. The application stores analysis
+results, including keyword records and ATS checks. Recommendations are derived
+from saved analysis keywords and internal role information. Job-search
+responses provide clickable search links to public job boards; the present
+implementation does not claim to fetch or verify live vacancies.
+
+\subsection{Boundaries}
+The ATS score cannot inspect fonts, color, columns, images, visual hierarchy
+or proprietary employer ATS behavior. The project does not guarantee that a
+resume will be parsed identically by all systems. It does not decide whether a
+candidate is qualified, recommend a hiring decision or guarantee an interview.
+External AI output may vary and should be reviewed by the user.
+
+\subsection{Stakeholders}
+The primary stakeholder is the candidate using the application. Other
+stakeholders include the project team, academic guide, department evaluators,
+hosted AI provider and the public job-board websites to which search links
+may direct the user. Data handling and provider disclosure are important
+because resume text may contain personal information.
+
+\ReportPage
+\section{Existing System and Challenges}
+In a manual workflow, applicants read a job posting, identify skills and
+compare them with resume sections. Generic keyword scanners may show overlap
+counts but often provide little context, miss synonyms or confuse similar
+technology names. A formatting checker may assess document structure without
+evaluating whether the resume matches a particular posting. Job search,
+resume analysis, cover-letter preparation and application tracking may be
+spread across separate tools.
+
+\subsection{Observed Challenges}
+\begin{itemize}
+  \item Manual comparison is repetitive and can overlook requirements.
+  \item Exact matching misses variants, while unconstrained fuzzy matching can
+        produce false positives.
+  \item A single score may be misread as a probability of hiring.
+  \item A well-structured resume can have low role relevance, and a relevant
+        resume can still have extraction or section-structure weaknesses.
+  \item Recommendations become misleading if an application invents jobs,
+        salaries, employers or deadlines.
+  \item Hosted language-model output must be normalized and reviewed rather
+        than assumed to be ground truth.
+\end{itemize}
+
+\ReportPage
+\section{Proposed System and Methodology}
+The proposed system joins resume management, job-description management and
+analysis in an authenticated workflow. A hosted language model returns
+structured keywords and match information. Backend normalization constrains
+scores and keeps terms consistent. Requirement-level heuristics identify
+required, preferred or unspecified terms only when explicit signals appear
+in the job-description text. A separate set of weighted ATS checks evaluates
+the extracted resume text.
+
+\subsection{Development Method}
+\begin{enumerate}
+  \item Analyze user workflows, supported inputs, privacy boundaries and
+        external dependencies.
+  \item Design a separation between frontend, API, services, domain data,
+        repositories and infrastructure adapters.
+  \item Implement authentication, resume/job management, analysis and
+        supporting application modules.
+  \item Verify parsers, scoring helpers, recommendations, API behaviors and
+        frontend compilation.
+  \item Document the observed results, test limitations and non-goals.
+\end{enumerate}
+
+\subsection{Report Organization}
+Chapter 1 introduces the problem and scope. Chapter 2 surveys research
+relevant to retrieval, language representation, recommendation and fairness.
+Chapter 3 lists requirements. Chapter 4 presents architecture and data flow.
+Chapter 5 describes implementation and algorithms. Chapter 6 discusses
+testing. Chapter 7 reserves spaces for authentic application screenshots.
+Chapter 8 concludes the report and describes future work. Chapter 9 lists
+references and publication status.
+
+% --------------------------------------------------------------------------
+\chapter{Literature Survey}
+This survey summarizes fifteen established research works and reference
+contributions related to information retrieval, document representation,
+semantic analysis, recommendation and fairness. Their methods provide
+background for the project; they are not claims that the application
+implements each surveyed algorithm. Where a work is a book or book chapter,
+it is retained as a foundational research reference rather than described as
+a journal experiment.
+
+\ResearchSummary{I}{Term Weighting in Information Retrieval}
+{Document terms have unequal value. A frequent word may appear in many
+documents and offer little discriminatory information, whereas a rare term
+may be more useful for finding relevant material. A resume/job comparison
+must identify meaningful terms without treating all words as equivalent.}
+{Salton and McGill describe document indexing, term weighting and similarity
+in the classical information-retrieval framework \cite{salton}. Their work
+provides a conceptual basis for representing documents through terms and
+comparing their content.}
+{The framework explains why normalized terms and weighted comparison are
+preferable to raw string counts. It is foundational background; the present
+application instead relies on a hosted model for structured keyword analysis
+and uses its own explicit score normalization.}
+
+\ResearchSummary{II}{Introduction to Information Retrieval}
+{A system that retrieves relevant documents must transform unstructured text
+into representations that can be compared. The same challenge appears when
+comparing resume text with job requirements: extraction, token handling and
+relevance scoring all influence the result.}
+{Manning, Raghavan and Schutze present text processing, indexing, term
+weighting, retrieval models and evaluation methods \cite{manning}. Their
+textbook gives a systematic account of classical retrieval systems.}
+{The work motivates a modular analysis pipeline and careful interpretation of
+matching scores. It also emphasizes that a retrieval score is a ranking
+signal, not proof of a user's suitability or the probability of a hiring
+outcome.}
+
+\ResearchSummary{III}{Statistical Term Specificity}
+{Simple frequency does not tell whether a term is distinctive. In job
+descriptions, generic terms such as ``team'' may be less useful than specific
+technologies or methods. A keyword analyzer must distinguish informative
+terms from common language.}
+{Karen Sp{\"a}rck Jones studied statistical interpretation of term specificity
+and introduced the inverse-document-frequency principle in text retrieval
+\cite{jones}. The method uses collection-level document distribution to
+reduce the weight of terms that occur broadly.}
+{The work established a core idea behind TF-IDF weighting. It informs the
+project's focus on concrete skills and domain terms, but the project's
+hosted-model keyword extraction is not an implementation of corpus-level
+IDF because it has no indexed job corpus.}
+
+\ResearchSummary{IV}{The Probabilistic Relevance Framework and BM25}
+{Term matching requires a scoring rule that accounts for term frequency,
+document length and term rarity. Resume and job-description lengths differ,
+so raw counts can unfairly favor longer documents.}
+{Robertson and Zaragoza survey the probabilistic relevance framework and the
+BM25 family of ranking functions \cite{bm25}. Their analysis connects
+probabilistic retrieval principles with practical term-based ranking.}
+{BM25 demonstrates how retrieval can balance term evidence and document
+length. The project does not implement BM25; its relevance is to show that
+scoring design should be explicit and calibrated rather than treated as an
+arbitrary keyword count.}
+
+\ResearchSummary{V}{Efficient Estimation of Word Representations}
+{Exact word overlap fails when two texts use different words for related
+concepts. Distributional methods seek representations in which words used
+in similar contexts have related vectors.}
+{Mikolov and colleagues introduced efficient predictive methods for learning
+continuous word representations from large text collections \cite{word2vec}.
+The learned representation captures distributional relationships among
+tokens.}
+{Word vectors support similarity-based retrieval and downstream language
+tasks. They also show a limitation relevant to skill matching: contextual
+association is not identical to equivalence. A technology may be related to
+another technology without being a valid substitute.}
+
+\ResearchSummary{VI}{GloVe: Global Vectors for Word Representation}
+{A representation learned only from local context may not fully reflect
+global co-occurrence statistics. Text analysis benefits from models that
+capture broader relationships while retaining efficient vector operations.}
+{Pennington, Socher and Manning proposed GloVe, which learns word vectors
+from aggregated global word-word co-occurrence statistics \cite{glove}. The
+approach combines global matrix information with vector learning.}
+{GloVe became a widely used representation method and illustrates how
+distributional evidence can provide semantic relatedness. For resume
+analysis, semantic relatedness still requires rules and evidence to avoid
+conflating closely related but distinct skills.}
+
+\ResearchSummary{VII}{Attention Is All You Need}
+{Sequential recurrent models can make long-range dependencies difficult to
+learn efficiently. A language system needs a mechanism to relate a word to
+other relevant parts of its context.}
+{Vaswani and colleagues introduced the Transformer architecture based on
+self-attention, feed-forward layers and positional information
+\cite{transformer}. It processes contextual relationships without relying on
+recurrence as the principal sequence mechanism.}
+{The Transformer became the basis for many modern language models. It helps
+explain the contextual capabilities of hosted LLM services used by the
+project, but the project consumes an external API and does not implement or
+train a Transformer itself.}
+
+\ResearchSummary{VIII}{BERT: Bidirectional Transformer Pretraining}
+{A word's meaning depends on its surrounding context. A resume term may be
+used in a project description, a skill list or a negated statement, so
+context-sensitive representations can improve language understanding.}
+{Devlin and co-authors introduced BERT, a bidirectionally pre-trained
+Transformer model that is adapted to downstream language tasks
+\cite{bert}. Its pretraining objectives allow a representation to use both
+left and right context.}
+{BERT established strong contextual-language modeling practices and
+influenced later NLP systems. Its lesson for this project is to preserve
+context when interpreting skill mentions; it is not the selected model
+architecture used directly by the current hosted-Groq implementation.}
+
+\ResearchSummary{IX}{Sentence-BERT and Sentence Similarity}
+{General-purpose Transformer encoders are not automatically efficient for
+comparing many sentence pairs. A practical semantic matching system needs
+representations that can be compared efficiently while preserving useful
+sentence meaning.}
+{Reimers and Gurevych introduced Sentence-BERT, using siamese and triplet
+network structures to generate sentence embeddings suitable for cosine
+similarity comparison \cite{sbert}.}
+{The work makes semantic text similarity more practical for retrieval and
+clustering. This report cites it as background only: the project receives a
+semantic-similarity value from a hosted LLM response rather than creating
+local Sentence-BERT embeddings.}
+
+\ResearchSummary{X}{Evaluation of Information Retrieval}
+{A ranking method cannot be assessed only by whether it returns output. It
+needs evaluation measures that distinguish the relevance and ordering of
+retrieved items. For a job-match tool, quality claims would similarly need a
+representative, labeled dataset.}
+{Jarvelin and Kekalainen introduced cumulative-gain-based measures,
+including discounted cumulative gain, and discussed their relation to
+information-retrieval evaluation \cite{dcg}.}
+{The research highlights the need to evaluate ranked output at different
+positions and to choose metrics that reflect user value. The current project
+does not claim benchmark accuracy or hiring outcomes because no labeled
+evaluation dataset is included in the repository.}
+
+\ResearchSummary{XI}{Hybrid Recommender Systems}
+{Content-based and collaborative recommendation each have limitations.
+Content-based systems can over-specialize, while collaborative methods need
+interaction histories and can suffer from cold-start problems.}
+{Burke surveys hybrid recommender system combinations and describes
+strategies for combining recommendation techniques \cite{burke}. The
+discussion includes systems that combine knowledge-based and
+collaborative-filtering information.}
+{Hybridization can improve recommendation robustness when reliable signals
+are available. The project currently uses deterministic role suggestions
+based on resume keywords and does not implement collaborative filtering;
+future versions could evaluate hybrid models with consented interaction data.}
+
+\ResearchSummary{XII}{Content-Based Recommendation Systems}
+{A recommendation system must represent user interests and candidate items
+in a common feature space. In a job-search setting, a profile's skills and a
+role's requirements can serve as such features.}
+{Pazzani and Billsus survey content-based recommendation, where item
+features and user profiles are used to estimate relevance
+\cite{pazzani}. They discuss representation, learning and limitations such
+as overspecialization.}
+{The approach supports transparent matching based on the user's own
+attributes. It is relevant to the project's keyword-derived role
+recommendations, while also emphasizing that recommendations should remain
+diverse and should not overstate the completeness of a skill profile.}
+
+\ResearchSummary{XIII}{Content-Based Recommender Systems: State of the Art}
+{Recommendation quality depends on item representation, profile construction
+and ranking. Job postings are heterogeneous text, and a useful role finder
+must map terms to suitable role categories without inventing opportunities.}
+{Lops, de Gemmis and Semeraro review content-based recommender methods,
+including user-profile learning, item descriptions and similarity-based
+recommendation \cite{lops}. Their chapter summarizes established methods and
+their open issues.}
+{The review provides a basis for skill-to-role recommendation and explains
+why text representation is central. The project's current implementation
+produces role suggestions and public search links rather than guaranteeing a
+vacancy or salary.}
+
+\ResearchSummary{XIV}{Fairness Through Awareness}
+{Automated classification can treat individuals unfairly when similarity
+metrics or decisions encode inappropriate differences. This concern is
+especially important in employment-related technologies, where scores may
+influence opportunities.}
+{Dwork and co-authors formalize individual fairness using a task-specific
+similarity metric and a principle that similar individuals should receive
+similar treatment \cite{fairness}.}
+{The work demonstrates that fairness depends on a defensible notion of
+similarity, not merely on a model's output. A resume analyzer should avoid
+making hiring decisions, should not infer protected attributes and should
+explain that its scores are not validated selection measures.}
+
+\ResearchSummary{XV}{Bias in Algorithmic Hiring}
+{Employment assessment systems may make claims about validity and fairness
+that are difficult for users to verify. Evaluation practices, data choices
+and the definition of a prediction target can create risks even when a tool
+is presented as objective.}
+{Raghavan, Barocas, Kleinberg and Levy examine algorithmic hiring vendors'
+claims and practices, including validation and bias-mitigation issues
+\cite{raghavan}. Their work combines technical and legal perspectives on
+pre-employment assessments.}
+{The study supports careful disclosure, independent validation and limited
+claims. The project follows this caution by treating match and ATS scores as
+decision-support information, not as evidence that a candidate will be
+selected or that an employer's ATS will accept a document.}
+
+\ReportPage
+\section{Literature Survey Comparison}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{p{0.2\linewidth} p{0.23\linewidth} X}
+\toprule
+\textbf{Research area} & \textbf{Contribution} & \textbf{Implication for this project}\\
+\midrule
+Term weighting and BM25 & Explicit scoring from term evidence and document statistics & Scores must have defined components and avoid raw length bias.\\
+Word representations & Capture distributional relationships beyond exact matches & Relatedness alone does not establish skill equivalence.\\
+Transformers and BERT & Represent context in natural language & Hosted model output must be checked and bounded.\\
+Sentence similarity & Efficient comparison of sentence representations & Semantic similarity is useful but needs evaluation and calibration.\\
+Recommenders & Match user profiles with descriptive item features & Skill-based role suggestions should remain explainable.\\
+Fairness research & Similarity and employment claims require careful justification & Do not use the project score as a hiring decision.\\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of surveyed methods}
+\end{table}
+The literature demonstrates a progression from term-based retrieval to
+distributional and contextual language representations. Each approach can
+contribute useful evidence, but none removes the need to define an appropriate
+task, test assumptions and communicate limitations. A job description is
+not a universal ground truth for a candidate's ability; it is a particular
+employer's text for a particular role.
+
+\ReportPage
+\section{Research Gap and Project Contribution}
+Many general-purpose text tools do not combine candidate-owned resume
+management, reusable job descriptions, explainable match details and an
+independent ATS text-quality report. Some recommendation interfaces also
+present generated examples as if they were live vacancies. The project
+addresses this practical integration gap by bringing these workflows into
+one authenticated application and by constructing public-board search links
+instead of fabricating job listings.
+
+The contribution is an implementation and user workflow, not a novel AI
+algorithm, new dataset or validated employment prediction model. The current
+system depends on hosted AI for semantic analysis and has not been evaluated
+on a human-labeled benchmark. Future research should measure precision,
+recall, calibration, robustness and fairness with consented data and clearly
+defined evaluation protocols.
+
+% --------------------------------------------------------------------------
+\chapter{System Requirements}
+\section{Hardware Requirements}
+The following are practical development recommendations, not enforced system
+minimums. A developer running both frontend and backend locally should use a
+64-bit computer with a modern dual-core CPU, at least 8 GB RAM recommended,
+2 GB free storage for source and dependencies, and a current web browser.
+Internet access is needed for hosted Groq features. AI inference is performed
+by the configured provider, so local GPU hardware is not required by the
+current code path.
+
+\begin{table}[H]\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}X}\toprule
+\textbf{Component}&\textbf{Recommendation}\\\midrule
+Processor&64-bit dual-core CPU or better\\
+Memory&8 GB RAM recommended; minimal setups may run with less\\
+Storage&At least 2 GB free for source, packages and local database\\
+Browser&Current Chromium, Firefox or WebKit-based browser\\
+Network&Internet for hosted AI and external search links\\
+\bottomrule\end{tabularx}
+\caption{Recommended hardware requirements}\end{table}
+
+\ReportPage
+\section{Software Requirements}
+The backend is written for Python 3.12 and uses FastAPI, Uvicorn, SQLAlchemy
+2, aiosqlite, Alembic and Pydantic. The frontend uses React 18, Vite 5,
+Tailwind CSS 3 and Chart.js. Node.js 20 or newer is the documented frontend
+development environment. PDF and DOCX text extraction uses pdfplumber and
+python-docx. SQLite is the local default, while the configuration supports
+PostgreSQL connection URLs.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{p{0.28\linewidth}X}\toprule
+\textbf{Software}&\textbf{Purpose}\\\midrule
+Python 3.12&Backend runtime\\
+Node.js / npm&Frontend tooling and package management\\
+FastAPI / Uvicorn&Asynchronous API and development server\\
+React / Vite&Single-page user interface and development build\\
+SQLAlchemy / Alembic&Database models, async access and migrations\\
+SQLite / PostgreSQL&Local or deployment persistence\\
+Groq API&Hosted language-model analysis and text generation\\
+pytest&Backend test execution; async plugin is needed by async tests\\
+\bottomrule\end{tabularx}
+\caption{Software requirements}\end{table}
+
+\ReportPage
+\section{Functional Requirements}
+\begin{longtable}{p{0.12\linewidth}p{0.79\linewidth}}
+\caption{Functional requirements}\label{tab:functional}\\\hline
+\textbf{ID}&\textbf{Requirement}\\\hline\endfirsthead
+\hline\textbf{ID}&\textbf{Requirement}\\\hline\endhead
+FR-01&Allow visitors to register, log in and refresh authentication tokens.\\\hline
+FR-02&Expose the current user's profile and allow permitted profile updates.\\\hline
+FR-03&Upload, list, retrieve, download and delete a user's resume.\\\hline
+FR-04&Extract text from supported PDF/DOCX resume files and validate inputs.\\\hline
+FR-05&Create, list, update and delete user-owned job descriptions.\\\hline
+FR-06&Analyze an owned resume against an owned job description.\\\hline
+FR-07&Return resume/job keywords, matched and missing terms, scores and suggestions.\\\hline
+FR-08&Store and retrieve analysis history and detailed analysis reports.\\\hline
+FR-09&Calculate ATS compatibility independently from role-match score.\\\hline
+FR-10&Offer role recommendations and public job-board search links.\\\hline
+FR-11&Generate a cover-letter draft when hosted AI is configured.\\\hline
+FR-12&Create and manage application records, status and application statistics.\\\hline
+FR-13&Support password reset when SMTP configuration is available.\\\hline
+\end{longtable}
+
+\ReportPage
+\section{Non-Functional Requirements}
+\begin{itemize}
+  \item \textbf{Security:} protected APIs use JWT authentication and
+        user-scoped data access.
+  \item \textbf{Privacy:} resume content is personal data; external AI
+        processing must be disclosed and configured responsibly.
+  \item \textbf{Reliability:} invalid request or provider responses should
+        surface explicit errors rather than success-shaped defaults.
+  \item \textbf{Maintainability:} code is separated into endpoint,
+        application-service, domain and infrastructure modules.
+  \item \textbf{Usability:} matched, missing and uncertain terms should be
+        distinguishable and accompanied by explanations.
+  \item \textbf{Portability:} SQLite is available locally and PostgreSQL is
+        configurable for deployment.
+  \item \textbf{Transparency:} scores must be accompanied by method and
+        limitation statements.
+  \item \textbf{Performance:} API and database access are asynchronous;
+        hosted model latency remains external and variable.
+\end{itemize}
+
+\ReportPage
+\section{Use Cases, Assumptions and Constraints}
+\subsection{Primary Use Cases}
+\begin{enumerate}
+  \item A visitor creates an account and signs in.
+  \item The authenticated user uploads a resume and manages its record.
+  \item The user stores a target job description.
+  \item The user requests a resume-to-job analysis and reviews results.
+  \item The user checks ATS text compatibility separately.
+  \item The user searches public job boards, saves an application and updates
+        its status.
+\end{enumerate}
+\subsection{Assumptions}
+Users have permission to process the uploaded resume and submit text to the
+configured AI provider. The job description reflects the user's intended role.
+Service credentials and database configuration are supplied outside source
+control. The user reviews AI-generated suggestions and cover-letter content.
+\subsection{Constraints}
+The hosted Groq service requires an API key and network availability. SMTP
+must be configured for password-reset email. File size and allowed extensions
+are configuration-controlled; the documented default maximum is 5 MB.
+Language-model results may vary, and ATS text checks cannot observe visual
+formatting or proprietary hiring-system behavior.
+
+% --------------------------------------------------------------------------
+\chapter{System Design}
+\section{System Architecture Diagram}
+The browser communicates with the FastAPI service over HTTP. Endpoint
+handlers validate inputs and resolve the current user, then delegate to
+services. Services use repositories and SQLAlchemy models for persistence.
+Document parsers and the Groq HTTP client are infrastructure adapters. The
+browser does not access the database directly.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=1.35cm and 1.15cm,
+  box/.style={draw,rounded corners,align=center,minimum width=3.0cm,
+  minimum height=1.0cm,fill=blue!7},
+  ext/.style={draw,rounded corners,align=center,minimum width=2.7cm,
+  minimum height=0.9cm,fill=gray!10},
+  arr/.style={-{Stealth[length=3mm]},thick}]
+\node[box] (ui) {Candidate Browser\\React 18 / Vite};
+\node[box,right=of ui] (api) {FastAPI REST API\\JWT / DTO validation};
+\node[box,right=of api,yshift=1.0cm] (svc) {Application Services\\Analysis / ATS / workflow};
+\node[box,right=of api,yshift=-1.2cm] (infra) {Infrastructure\\Parser / repositories};
+\node[ext,right=of svc] (db) {SQLite or\\PostgreSQL};
+\node[ext,right=of infra] (groq) {Groq hosted\\AI service};
+\draw[arr] (ui)--node[above]{HTTP}(api);
+\draw[arr] (api)--(svc);
+\draw[arr] (api)--(infra);
+\draw[arr] (svc)--(db);
+\draw[arr] (infra)--(db);
+\draw[arr] (svc)--(groq);
+\end{tikzpicture}
+\caption{Layered architecture of the system}
+\label{fig:architecture}
+\end{figure}
+
+\ReportPage
+\section{Context Analysis Diagram}
+The candidate is the main actor. The application receives resume and job
+description input, manages account-owned records, calls the configured
+language-model endpoint for analysis or generation and returns results through
+the browser interface. A separate external SMTP service may be used for
+password-reset email. Job search currently constructs public-board search
+links; it does not assert that vacancies have been retrieved.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=2cm,
+  actor/.style={draw,ellipse,align=center,minimum width=2.2cm,minimum height=0.9cm},
+  sys/.style={draw,rounded corners,align=center,minimum width=4.2cm,minimum height=1.2cm,fill=blue!8},
+  ext/.style={draw,rectangle,align=center,minimum width=2.7cm,minimum height=0.9cm,fill=gray!10},
+  arr/.style={-{Stealth[length=3mm]},thick}]
+\node[actor] (cand) {Candidate};
+\node[sys,right=of cand] (app) {Job Description\\Keyword Gap Analyzer};
+\node[ext,right=of app,yshift=1.25cm] (ai) {Groq API};
+\node[ext,right=of app,yshift=-1.25cm] (db) {Application Database};
+\node[ext,below=of app] (smtp) {SMTP service (optional)};
+\draw[arr] (cand)--node[above,align=center]{resume, job text,\\account actions}(app);
+\draw[arr] (app)--node[above]{prompt / response}(ai);
+\draw[arr] (app)--node[below]{user records / results}(db);
+\draw[arr] (app)--node[right]{reset email}(smtp);
+\end{tikzpicture}
+\caption{System context and external services}
+\label{fig:context}
+\end{figure}
+
+\ReportPage
+\section{Data Flow and Analysis Sequence}
+An analysis request begins after the user selects an existing resume and job
+description. The service verifies ownership, reads extracted text, obtains a
+structured AI response, normalizes keywords and scores, detects requirement
+levels, calculates the composite score, runs independent ATS checks and
+persists the report. The API returns a response DTO to the frontend.
+
+\begin{enumerate}
+  \item Authenticate and resolve the current user.
+  \item Fetch the requested resume and job description under that user's ID.
+  \item Submit document text to the configured analysis provider.
+  \item Normalize keywords, match categories and numeric values.
+  \item Compute keyword coverage and overall role-match score.
+  \item Compute ATS report independently on resume text.
+  \item Persist the results and return a typed response.
+\end{enumerate}
+
+\subsection{Failure Boundaries}
+Missing records return a not-found condition. Missing Groq configuration
+produces an explicit validation failure. Upstream errors and invalid model
+responses are surfaced as service errors. The service should never tell the
+user that an analysis succeeded when it did not persist a valid result.
+
+\ReportPage
+\section{Entity Relationship Design}
+The main entities are User, Resume, JobDescription, Analysis and
+JobApplication. A user owns multiple resumes, job descriptions, analyses and
+application records. An analysis links one resume and one job description and
+stores a result snapshot containing scores, keyword lists, suggestions and an
+optional ATS report. Deleting a parent record is configured with cascading
+relationships for dependent data where applicable.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{p{0.22\linewidth}p{0.25\linewidth}X}\toprule
+\textbf{Entity}&\textbf{Key attributes}&\textbf{Relationship}\\\midrule
+User&ID, email, password hash&Owner of private project data\\
+Resume&ID, user ID, file type, raw text&Referenced by analyses\\
+JobDescription&ID, user ID, title, raw text&Referenced by analyses\\
+Analysis&IDs, three scores, JSON result fields&Connects user, resume and job\\
+JobApplication&ID, user ID, title, status&Tracks an application workflow\\
+\bottomrule\end{tabularx}
+\caption{Principal data entities}
+\end{table}
+
+\ReportPage
+\section{Database Schema and Persistence}
+SQLAlchemy models define the persistent entities. Analysis results store
+overall score, semantic similarity score, keyword match score, matched and
+missing terms, resume and job keywords, suggestions and an optional ATS
+report. JSON columns keep variable-length analysis details together while
+relational identifiers preserve ownership and input references.
+
+Alembic migrations manage schema changes. The default local connection uses
+SQLite through aiosqlite. A configured DATABASE\_URL can select PostgreSQL
+through asyncpg. The deployment operator must configure backups, retention,
+access controls and migrations for the selected database.
+
+\subsection{Data Integrity}
+The analysis service loads resume and job records by both record ID and
+authenticated user ID. Repositories apply the same ownership principle to
+retrieval and mutation. This design prevents a caller from changing a
+request's user identifier to access another account's records.
+
+\ReportPage
+\section{API Design and Security}
+The API is mounted at \texttt{/api/v1}; the FastAPI application exposes
+interactive API documentation under \texttt{/api/v1/docs}. Pydantic DTOs
+validate incoming request data and shape responses. Public routes support
+registration, login and password-reset requests. Protected routes use the
+current authenticated user.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{p{0.26\linewidth}p{0.31\linewidth}X}\toprule
+\textbf{Route group}&\textbf{Operations}&\textbf{Purpose}\\\midrule
+\texttt{/auth}&Register, login, refresh&Identity and tokens\\
+\texttt{/resumes}&Upload, list, download, delete&Resume management\\
+\texttt{/jobs}&Create, list, update, delete&Job-description management\\
+\texttt{/analyses}&Create, list, detail, delete&Analysis workflow\\
+\texttt{/recommendations}&POST&Role recommendations\\
+\texttt{/job-search}&POST&External search links\\
+\texttt{/cover-letter}&POST&AI-assisted drafting\\
+\texttt{/applications}&CRUD, status, statistics&Application tracking\\
+\bottomrule\end{tabularx}
+\caption{API route groups}
+\end{table}
+
+\subsection{Security Controls}
+Passwords are hashed, requests use JWT authentication and user resources are
+queried within owner scope. Secrets such as SECRET\_KEY, Groq API key and SMTP
+credentials belong in environment configuration, not source files. Production
+deployment should use HTTPS, restricted CORS origins, appropriate rate
+limits, log redaction and a published privacy notice explaining hosted AI
+processing.
+
+% --------------------------------------------------------------------------
+\chapter{Implementation}
+\section{Technology Stack and Project Structure}
+The frontend is a React 18 single-page application built with Vite. Its route
+structure separates public authentication pages from protected dashboard,
+resume, job, analysis, search, application and profile pages. Reusable
+components display charts, keyword clouds, ATS details, recommendations,
+modals, alerts and navigation.
+
+The backend is organized into versioned API endpoints, application DTOs and
+services, domain entities, core configuration/security, database models,
+parsers, AI and ATS infrastructure, and repositories. This structure keeps
+HTTP handling separate from business rules and storage details.
+
+\ReportPage
+\section{Resume Parsing and Resource Management}
+The resume upload endpoint accepts a file and title. The service validates
+the file and uses the parser selected for its file type. PDF extraction uses
+pdfplumber and DOCX extraction uses python-docx. Extracted text and resume
+metadata are persisted for later analysis. Resume routes support list,
+retrieve, original-file download and deletion.
+
+Job descriptions are stored with fields such as title, company and raw text.
+Users can list, update and remove their own saved job records. Analysis
+requests refer to these stored records rather than trusting arbitrary
+resource ownership supplied by a caller.
+
+\subsection{Input Limits}
+The configured default upload maximum is 5 MB. Permitted extensions are
+configuration-controlled. Parser tests cover malformed or empty content,
+oversized uploads and extension rejection. Scanned-image documents may not
+produce useful text unless OCR is separately provided; the current report
+does not claim an OCR pipeline.
+
+\ReportPage
+\section{Hosted AI Analysis}
+The analysis client sends resume and job text to the Groq chat-completion
+endpoint using an asynchronous HTTP client. The prompt requests structured
+JSON containing resume keywords, job keywords, semantic similarity, matched
+terms with match type/evidence and missing terms. Text inputs are truncated
+at a configured safety limit, and the analyzer checks for empty or malformed
+responses.
+
+The normalizer removes duplicate or invalid terms, restricts match records
+to job keywords and clamps numeric scores to the interval from zero to one.
+If the model omits a job term from both matched and missing results, the
+normalizer includes it in the missing set. Hosted generation requires a
+configured API key; external service failures are reported explicitly.
+
+\ReportPage
+\section{Keyword Matching and Composite Score}
+Match entries distinguish exact, semantic and uncertain categories. Exact
+matches receive full keyword weight. Semantic matches contribute their
+normalized score. Uncertain matches contribute half of their score. Keyword
+coverage is the sum of keyword weights divided by the number of job keywords.
+An empty job-keyword set yields zero coverage.
+
+\begin{equation}
+  S_{\mathrm{keyword}} =
+  \frac{\sum_{k\in K_{\mathrm{job}}}w(k)}
+       {|K_{\mathrm{job}}|}
+\end{equation}
+\begin{equation}
+  S_{\mathrm{overall}} =
+  0.4\,S_{\mathrm{semantic}}+
+  0.6\,S_{\mathrm{keyword}}
+\end{equation}
+
+The composite value is a normalized overlap indicator. It does not model
+interview decisions, experience quality, communication ability or the
+employer's selection process. Evidence snippets and missing-term wording are
+provided to help the user inspect the conclusion rather than accept it
+uncritically.
+
+\ReportPage
+\section{Requirement-Level Detection and Suggestions}
+The service scans job-description lines and sentence segments for explicit
+required/preferred headers and inline phrases. A term is labeled required,
+preferred or unspecified only when the text provides a signal. It avoids
+claiming a requirement level when none is evident.
+
+Suggestion wording says that a skill was not found in the resume, rather
+than asserting that the candidate lacks the skill. Required terms are
+prioritized ahead of preferred and unspecified terms. The number of displayed
+suggestions is bounded; a summary indicates when additional missing terms
+remain. The user should verify every suggestion against the source posting
+and add only accurate qualifications.
+
+\ReportPage
+\section{ATS Compatibility Algorithm}
+The ATS scorer runs on extracted resume text and is independent of the
+job-match score. Its five checks are text extractability (15\%), meaningful
+content (30\%), contact information (20\%), standard resume sections (25\%)
+and text quality (10\%). Text quality looks for character ratio, very long
+lines and repeated page-number artefacts.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.14\linewidth}X}\toprule
+\textbf{Check}&\textbf{Weight}&\textbf{Signal}\\\midrule
+Text extractable&15\%&At least 50 non-whitespace characters\\
+Meaningful content&30\%&Word-count bands; 150+ receives full credit\\
+Contact information&20\%&Email and/or phone is detected\\
+Resume sections&25\%&Common headings such as experience and education\\
+Text quality&10\%&Readable ratio and low parsing-artifact signals\\
+\bottomrule\end{tabularx}
+\caption{ATS checks and weights}
+\end{table}
+
+The default pass threshold is 0.80 and the text-extraction and meaningful
+content checks are gates. This transparent checklist cannot inspect visual
+formatting or reproduce a particular commercial ATS.
+
+\ReportPage
+\section{Recommendations, Job Search and Applications}
+Role recommendations are generated from saved analysis keywords and internal
+role information. Results can include role title, tags, matching skills,
+relevance and search URLs. Job search accepts query and optional location,
+remote and job-type filters, and constructs search links for public job
+boards. These endpoints do not currently call a live job-vacancy service.
+
+The application tracker stores a user's role, company, location, URL,
+contact details, notes and status. Status operations support saved, applied,
+interview, offered and rejected states, with summary counts. Duplicate
+applications are checked to reduce accidental repeated entries.
+
+\ReportPage
+\section{Cover Letter, Authentication and Frontend}
+The cover-letter endpoint accepts either saved resume/job identifiers or
+provided text fields. When identifiers are supplied, backend repositories
+resolve resources for the current user. The hosted model generates a draft
+based on actual resume content and target-job information; users should
+review and edit the text before sending it.
+
+The React application provides register, login, password reset and profile
+routes, then wraps operational pages in a protected route and shared layout.
+Analysis detail components display score summaries, charts, keyword clouds,
+suggestions, ATS report details and recommendations. The frontend build is
+the primary available client-side verification in this repository.
+
+\ReportPage
+\section{Configuration and Deployment}
+Important configuration values include SECRET\_KEY, DATABASE\_URL or
+SQLITE\_PATH, GROQ\_API\_KEY, GROQ\_MODEL, MAX\_UPLOAD\_SIZE\_MB,
+ALLOWED\_EXTENSIONS, ATS\_COMPATIBILITY\_THRESHOLD and SMTP settings. Local
+development runs Uvicorn on port 8000 and Vite on port 5173. Alembic applies
+database migrations.
+
+Before deployment, operators should set a strong secret, restrict CORS,
+configure HTTPS and database access, choose data-retention controls, provide
+provider disclosures and ensure logs do not contain resume text or secrets.
+Hosted AI availability and email delivery are external service dependencies.
+
+% --------------------------------------------------------------------------
+\chapter{Testing and Test Cases}
+\section{Testing Strategy}
+Testing is organized around unit tests for pure functions and scoring,
+parser tests for file extraction, service/API tests for user workflows and
+a frontend production build. A full production validation would additionally
+require browser-based end-to-end testing, configured provider credentials,
+deployment checks and performance evaluation.
+
+\ReportPage
+\section{Unit Testing and Test Cases}
+The repository includes tests for skill normalization, keyword extraction,
+exact/semantic/uncertain matching, parsers, analysis scoring, ATS scoring,
+recommendations, job search, cover letters, applications and password reset.
+The tests for normalization and scoring are especially useful because their
+expected results can be checked without a live hosted model.
+
+\begin{longtable}{p{0.1\linewidth}p{0.38\linewidth}p{0.43\linewidth}}
+\caption{Representative unit test cases}\\\hline
+\textbf{ID}&\textbf{Input condition}&\textbf{Expected result}\\\hline\endfirsthead
+\hline\textbf{ID}&\textbf{Input condition}&\textbf{Expected result}\\\hline\endhead
+UT-01&Java and JavaScript appear in separate texts&No false exact match\\\hline
+UT-02&Alias spelling is supplied&Normalized alias is recognized\\\hline
+UT-03&Invalid numeric score is returned&Score is clamped or rejected by contract\\\hline
+UT-04&Resume contains too little text&ATS meaningful-content gate fails\\\hline
+UT-05&No contact data is found&ATS report explains missing contact detail\\\hline
+UT-06&Job keyword is absent&Missing list and suggestion include the term\\\hline
+\end{longtable}
+
+\ReportPage
+\section{Parser and API Integration Tests}
+Parser tests exercise PDF/DOCX text extraction, empty/corrupted input,
+oversized uploads and extension validation. API integration tests exercise
+user-owned resume, job, analysis and application workflows. Password reset
+tests cover token type, expiry, inactive users and password-hash update.
+Recommendations tests check score ordering, supported link domains,
+filtering and non-fabrication behavior.
+
+\begin{longtable}{p{0.13\linewidth}p{0.32\linewidth}p{0.43\linewidth}}
+\caption{Representative integration cases}\\\hline
+\textbf{ID}&\textbf{Scenario}&\textbf{Expected result}\\\hline\endfirsthead
+\hline\textbf{ID}&\textbf{Scenario}&\textbf{Expected result}\\\hline\endhead
+IT-01&Another user's resume ID is submitted&No cross-user data is returned\\\hline
+IT-02&Analysis references a missing job&Explicit not-found response\\\hline
+IT-03&Duplicate application is created&Conflict behavior is returned\\\hline
+IT-04&Groq key is not configured&Explicit configuration error\\\hline
+IT-05&External job search request is made&Search links are returned, not fake listings\\\hline
+\end{longtable}
+
+\ReportPage
+\section{System Testing and Acceptance}
+System-level acceptance should verify the complete candidate journey:
+registration, resume upload, job-description creation, analysis, result
+interpretation, recommendation links and application tracking. Each step
+should be repeated with invalid or missing data to confirm that the system
+reports errors. A live Groq call is not required for pure matching tests but
+is required to validate the real provider integration.
+
+\begin{itemize}
+  \item Confirm a protected page redirects an unauthenticated user.
+  \item Confirm uploads respect configured limits and supported formats.
+  \item Confirm job-match and ATS values are displayed as distinct measures.
+  \item Confirm analysis history can only show the current user's records.
+  \item Confirm recommendations and search results contain public links rather
+        than invented employers or vacancies.
+\end{itemize}
+
+\ReportPage
+\section{Observed Test Results}
+During preparation of this report, the frontend production build completed:
+Vite transformed 136 modules and emitted a production bundle. The build
+printed a chunk-size advisory for a minified JavaScript chunk larger than
+500 kB; it did not prevent successful completion.
+
+The backend suite reported 160 passed tests and 9 failures in
+\texttt{test\_cover\_letter.py}. The failure messages state that asynchronous
+tests are not supported because an async pytest plugin is unavailable. The
+tests use the \texttt{pytest.mark.asyncio} marker, while the existing
+\texttt{requirements-dev.txt} lists pytest only. These nine cases must be
+rerun after installing and recording the appropriate test plugin.
+
+\ReportPage
+\section{Testing Limitations and Release Criteria}
+The observed test run is not a clean full-suite pass. The report therefore
+does not claim that all backend tests passed. Frontend lint was not run and
+external Groq/SMTP services were not tested end-to-end. Performance, browser
+accessibility and production security testing are also outside the recorded
+verification.
+
+\subsection{Release Criteria}
+\begin{enumerate}
+  \item Add/pin the required async pytest plugin in development dependencies
+        and rerun all backend tests.
+  \item Run frontend lint and browser-based critical-path tests.
+  \item Validate real Groq and SMTP integrations using safe test accounts.
+  \item Check user isolation, secrets handling and data-retention behavior.
+  \item Record a final test date and actual pass/failure counts after the
+        environment is complete.
+\end{enumerate}
+
+% --------------------------------------------------------------------------
+\chapter{Results and System Screenshots}
+\section{Implemented Workflow}
+The implemented workflow begins at account creation and continues through
+resume and job-description management. A user selects both records to run an
+analysis. The result view presents an overall job-match score, semantic
+similarity, keyword coverage, matched and missing terms, requirement levels,
+suggestions and an independent ATS report. Additional pages support role
+recommendations, job search, cover letters, application tracking and profile
+management.
+
+\subsection{Interpretation Example}
+For illustration only, if semantic similarity is 0.80 and keyword coverage
+is 0.70, the formula produces
+\[
+0.4(0.80)+0.6(0.70)=0.74.
+\]
+These values are hypothetical arithmetic, not measured output from a real
+resume or hosted-model request. A higher job-match score is not a hiring
+probability. A high ATS score is not a guarantee of parsing by every employer.
+
+\ReportPage
+\section{Registration and Login Screens}
+The application has public registration and login routes and protected
+operational routes. Insert screenshots from the actual running frontend; do
+not place real passwords, tokens or personal user data in report images.
+\ScreenshotSlot{screenshots/login-register.png}
+  {Registration and login interface}
+  {Capture the register and login page after removing credentials}
+  {fig:login}
+
+\ReportPage
+\section{Dashboard Screen}
+The dashboard is the authenticated landing area. The screenshot should show
+the actual dashboard layout, navigation and summary indicators. Use test
+account data only and remove personal information before submission.
+\ScreenshotSlot{screenshots/dashboard.png}
+  {Dashboard overview}
+  {Capture the authenticated dashboard using a test account}
+  {fig:dashboard}
+
+\ReportPage
+\section{Resume Management Screen}
+The resume page supports uploaded resume records and actions available to
+the current user. The screenshot should display a synthetic or consented test
+resume name only. Do not expose extracted resume text, email addresses or
+phone numbers in the image.
+\ScreenshotSlot{screenshots/resumes.png}
+  {Resume management page}
+  {Capture the resume list and upload controls with non-personal test data}
+  {fig:resumes}
+
+\ReportPage
+\section{Job Description Management Screen}
+The job management page allows users to save and maintain target job
+descriptions. Use a public or synthetic job description with private
+employer-specific information removed. The screenshot should show the saved
+job list or editor as implemented.
+\ScreenshotSlot{screenshots/jobs.png}
+  {Job-description management page}
+  {Capture the job list/editor using safe demonstration content}
+  {fig:jobs}
+
+\ReportPage
+\section{New Analysis Screen}
+The new-analysis workflow connects an owned resume with an owned job
+description. Capture the selectors, validation messages or submission action
+as they appear in the running version. Avoid submitting an actual person's
+resume without permission.
+\ScreenshotSlot{screenshots/new-analysis.png}
+  {New analysis workflow}
+  {Capture resume/job selectors and analysis action using test records}
+  {fig:newanalysis}
+
+\ReportPage
+\section{Analysis Summary Screen}
+The result summary displays the composite job-match score and its component
+values. The screenshot should be from an actual local analysis with synthetic
+inputs. Annotate the image only if annotations do not hide the original
+values or imply a real performance result.
+\ScreenshotSlot{screenshots/analysis-summary.png}
+  {Analysis summary and score components}
+  {Capture score cards and charts from a synthetic test analysis}
+  {fig:summary}
+
+\ReportPage
+\section{Matched and Missing Keywords Screen}
+The keyword results should distinguish matched and missing terms and expose
+match evidence when available. Choose safe synthetic terms for the screenshot.
+The report must not imply that a missing term proves the candidate lacks the
+underlying skill.
+\ScreenshotSlot{screenshots/keyword-gaps.png}
+  {Matched and missing keyword results}
+  {Capture keyword evidence and gaps from synthetic analysis data}
+  {fig:keywords}
+
+\ReportPage
+\section{Suggestions and Requirement Levels Screen}
+Suggestions may group terms as required, preferred or unspecified when the
+job-description wording provides explicit signals. The screenshot should
+show this distinction, if present in the running version, and should avoid
+presenting suggested resume edits as claims that the user has a qualification.
+\ScreenshotSlot{screenshots/suggestions.png}
+  {Requirement-aware improvement suggestions}
+  {Capture suggestions for a synthetic job description}
+  {fig:suggestions}
+
+\ReportPage
+\section{ATS Compatibility Screen}
+The ATS report contains weighted text checks and recommendations, separate
+from role-match scoring. Capture the actual checks and pass state from a
+synthetic resume. Include the limitation that text-only checks cannot inspect
+fonts, columns, images or proprietary ATS behavior.
+\ScreenshotSlot{screenshots/ats-report.png}
+  {Independent ATS compatibility report}
+  {Capture the ATS checks and displayed caveat using synthetic resume text}
+  {fig:ats}
+
+\ReportPage
+\section{Job Recommendations and Search Screen}
+Recommendations are role suggestions and public job-board search links, not
+verified vacancies. The screenshot should show destination domains and
+search links without implying that a job opening has been confirmed.
+\ScreenshotSlot{screenshots/recommendations-search.png}
+  {Role recommendations and public-board search links}
+  {Capture role suggestions and search links from test data}
+  {fig:recommendations}
+
+\ReportPage
+\section{Application Tracker Screen}
+The application tracker stores the user's chosen job details, notes and
+status. A screenshot should use synthetic company and contact fields. It may
+show a status summary, but should not contain a real person's application
+history without consent.
+\ScreenshotSlot{screenshots/application-tracker.png}
+  {Application tracker}
+  {Capture status filters and a synthetic application record}
+  {fig:applications}
+
+\ReportPage
+\section{Profile and Cover-Letter Screen}
+Profile and cover-letter screens complete the user workflow. Cover-letter
+content is a draft generated from the submitted resume and target job; the
+user should verify all statements before use. Remove addresses, emails and
+personal identifiers from screenshots.
+\ScreenshotSlot{screenshots/profile-cover-letter.png}
+  {Profile and cover-letter workflow}
+  {Capture profile or cover-letter modal with all personal information redacted}
+  {fig:profileletter}
+
+\ReportPage
+\section{Results Discussion}
+The project integrates resume parsing, hosted language-model analysis,
+explicit score normalization, text-based ATS checks and application
+follow-up. The frontend build confirms that the current client bundle can be
+produced. Backend test results show broad test coverage but also reveal an
+incomplete async test environment. No live model performance or system
+accuracy is claimed in this report.
+
+\subsection{Operational Limitations}
+Analysis depends on provider availability and may require retries. User input
+quality affects text extraction and model interpretation. Recommendations
+are skill-derived suggestions and search links; they are not a live vacancy
+feed. ATS checks are based on extracted text and cannot evaluate page design.
+The user must remain responsible for reviewing AI output and keeping resume
+claims truthful.
+
+% --------------------------------------------------------------------------
+\chapter{Conclusion and Future Work}
+\section{Conclusion}
+The Job Description Keyword Gap Analyzer brings resume management,
+job-description comparison, ATS-oriented text checks and application
+follow-up into one web application. Its React/FastAPI architecture separates
+user interaction, API validation, application logic and persistence.
+Hosted AI supports semantic keyword analysis and cover-letter drafting,
+while backend normalization constrains result fields and computes the
+documented weighted score. ATS compatibility remains an independent report.
+
+The implementation addresses a practical workflow problem, but it does not
+create a validated hiring model. Its scores should be treated as review aids.
+The frontend production build succeeded. The backend suite requires an
+async test plugin to run all cover-letter tests; this limitation must be
+resolved before reporting a clean full-suite result.
+
+\ReportPage
+\section{Future Work}
+\begin{itemize}
+  \item Add and pin an asynchronous pytest plugin and run the complete backend
+        suite in continuous integration.
+  \item Add browser-based end-to-end tests for registration, upload, analysis,
+        history, job search and application tracking.
+  \item Evaluate semantic matching on a consented, representative,
+        human-labelled dataset and publish precision, recall and calibration.
+  \item Add clear user-facing disclosure, retention controls and provider
+        configuration for external processing of resume text.
+  \item Improve accessibility, keyboard navigation and localized interface
+        content.
+  \item Assess layout-aware parsing for columns and tables where privacy and
+        licensing permit.
+  \item Integrate live job-board APIs only under their terms, clearly
+        distinguishing verified listings from search links.
+  \item Add operational monitoring, rate limits, backup/restore procedures
+        and security testing before production use.
+\end{itemize}
+
+% --------------------------------------------------------------------------
+\chapter{References}
+\section{References}
+\begin{thebibliography}{15}
+\bibitem{salton}
+G. Salton and M. J. McGill, \textit{Introduction to Modern Information
+Retrieval}. New York: McGraw-Hill, 1983.
+
+\bibitem{manning}
+C. D. Manning, P. Raghavan and H. Schutze, \textit{Introduction to Information
+Retrieval}. Cambridge University Press, 2008. Available:
+\url{https://nlp.stanford.edu/IR-book/}.
+
+\bibitem{jones}
+K. Sp{\"a}rck Jones, ``A statistical interpretation of term specificity and its
+application in retrieval,'' \textit{Journal of Documentation}, vol. 28,
+no. 1, pp. 11--21, 1972.
+
+\bibitem{bm25}
+S. E. Robertson and H. Zaragoza, ``The probabilistic relevance framework:
+BM25 and beyond,'' \textit{Foundations and Trends in Information Retrieval},
+vol. 3, no. 4, pp. 333--389, 2009, doi: 10.1561/1500000019.
+
+\bibitem{word2vec}
+T. Mikolov, K. Chen, G. Corrado and J. Dean, ``Efficient estimation of word
+representations in vector space,'' arXiv:1301.3781, 2013.
+\url{https://arxiv.org/abs/1301.3781}.
+
+\bibitem{glove}
+J. Pennington, R. Socher and C. D. Manning, ``GloVe: Global vectors for word
+representation,'' in \textit{Proceedings of EMNLP}, 2014, pp. 1532--1543,
+doi: 10.3115/v1/D14-1162.
+
+\bibitem{transformer}
+A. Vaswani et al., ``Attention is all you need,'' in \textit{Advances in
+Neural Information Processing Systems}, vol. 30, 2017, pp. 5998--6008.
+
+\bibitem{bert}
+J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, ``BERT: Pre-training of
+deep bidirectional transformers for language understanding,'' in
+\textit{Proceedings of NAACL-HLT}, 2019, pp. 4171--4186,
+doi: 10.18653/v1/N19-1423.
+
+\bibitem{sbert}
+N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence embeddings using
+Siamese BERT-networks,'' in \textit{Proceedings of EMNLP-IJCNLP}, 2019,
+pp. 3982--3992, doi: 10.18653/v1/D19-1410.
+
+\bibitem{dcg}
+K. Jarvelin and J. Kekalainen, ``Cumulated gain-based evaluation of IR
+techniques,'' \textit{ACM Transactions on Information Systems}, vol. 20,
+no. 4, pp. 422--446, 2002, doi: 10.1145/582415.582418.
+
+\bibitem{burke}
+R. Burke, ``Hybrid recommender systems: Survey and experiments,''
+\textit{User Modeling and User-Adapted Interaction}, vol. 12,
+pp. 331--370, 2002, doi: 10.1023/A:1021240730564.
+
+\bibitem{pazzani}
+M. J. Pazzani and D. Billsus, ``Content-based recommendation systems,''
+in \textit{The Adaptive Web}, P. Brusilovsky, A. Kobsa and W. Nejdl, Eds.
+Berlin: Springer, 2007, pp. 325--341.
+
+\bibitem{lops}
+P. Lops, M. de Gemmis and G. Semeraro, ``Content-based recommender systems:
+State of the art and trends,'' in \textit{Recommender Systems Handbook},
+F. Ricci et al., Eds. Springer, 2011, pp. 73--105.
+
+\bibitem{fairness}
+C. Dwork, M. Hardt, T. Pitassi, O. Reingold and R. Zemel, ``Fairness through
+awareness,'' in \textit{Proceedings of the 3rd Innovations in Theoretical
+Computer Science Conference}, 2012, pp. 214--226,
+doi: 10.1145/2090236.2090255.
+
+\bibitem{raghavan}
+M. Raghavan, S. Barocas, J. Kleinberg and K. Levy, ``Mitigating bias in
+algorithmic hiring: Evaluating claims and practices,'' in \textit{Proceedings
+of the 2020 Conference on Fairness, Accountability, and Transparency},
+2020, pp. 469--481, doi: 10.1145/3351095.3372828.
+\end{thebibliography}
+
+\ReportPage
+\subsection*{Technical References}
+\addcontentsline{toc}{subsection}{Technical References}
+\begin{enumerate}
+  \item FastAPI documentation, \url{https://fastapi.tiangolo.com/}.
+  \item React documentation, \url{https://react.dev/learn}.
+  \item SQLAlchemy 2.0 asynchronous ORM documentation,
+        \url{https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html}.
+  \item Groq API documentation, \url{https://console.groq.com/docs/overview}.
+  \item Python documentation, \url{https://docs.python.org/3/}.
+  \item pytest documentation, \url{https://docs.pytest.org/}.
+  \item Project source files, tests, configuration and README in the
+        Job Description Keyword Gap Analyzer repository.
+\end{enumerate}
+The technical references describe frameworks and services used by the
+implementation. Runtime settings, endpoints and behavior in this report are
+based on the project source, not solely on the framework documentation.
+
+\ReportPage
+\section{Publications from this Research Work}
+No journal or conference publication is claimed as part of this project at
+the time of report preparation. The literature survey cites prior work for
+academic context; those publications are not publications authored by the
+project team.
+
+\vspace{0.4in}
+\noindent\textbf{Student publication details (if any):}\\[8pt]
+\begin{tabularx}{\linewidth}{|p{0.2\linewidth}|X|p{0.24\linewidth}|}
+\hline
+Student author(s) & Title / venue / DOI & Status / year\\
+\hline
+\rule{0pt}{0.7in}To be completed if applicable & &\\
+\hline
+\end{tabularx}
+
+\vfill
+\begin{center}
+\textit{End of report body. The title page and certificate page are intentionally
+not included in this LaTeX source.}
+\end{center}
+
+\end{document}
