@@ -122,7 +122,7 @@ On Windows, after installing the backend and frontend dependencies, run both dev
 .\run-dev.ps1
 ```
 
-The script opens a separate PowerShell window for each server, runs the database migrations, and overrides `DATABASE_URL` for the backend process to use local SQLite (`backend/jobgap.db`). It does not change `backend/.env`; existing cloud database users and data are not copied locally. Register a local account the first time you use the app.
+The script opens a separate PowerShell window for each server and uses the PostgreSQL `DATABASE_URL` configured in `backend/.env`. It applies pending database migrations before starting the backend. The script stops if a PostgreSQL URL is not configured; it does not fall back to local SQLite.
 
 ---
 

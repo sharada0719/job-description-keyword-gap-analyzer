@@ -39,12 +39,18 @@ function Start-DevWindow {
         -ArgumentList @("-NoExit", "-EncodedCommand", $encodedCommand)
 }
 
-# Whitespace overrides DATABASE_URL in .env; Settings strips it and selects local SQLite.
-Start-DevWindow -WorkingDirectory $backendPath `
-    -Command "`$ErrorActionPreference = 'Stop'; `$env:DATABASE_URL = ' '; `$env:SQLITE_PATH = './jobgap.db'; & `"$python`" -m alembic upgrade head; if (`$LASTEXITCODE -ne 0) { throw 'SQLite database migration failed; backend was not started.' }; & `"$python`" -m uvicorn app.main:app --reload --port 8000"
+$backendCommand = @"
+`$ErrorActionPreference = 'Stop'
+& "$python" -c "from app.core.config import settings; assert settings.ASYNC_DATABASE_URL.startswith('postgresql'), 'PostgreSQL DATABASE_URL must be set in backend/.env'"
+if (`$LASTEXITCODE -ne 0) { throw 'PostgreSQL DATABASE_URL check failed; backend was not started.' }
+& "$python" -m alembic upgrade head
+if (`$LASTEXITCODE -ne 0) { throw 'PostgreSQL database migration failed; backend was not started.' }
+& "$python" -m uvicorn app.main:app --reload --port 8000
+"@
+Start-DevWindow -WorkingDirectory $backendPath -Command $backendCommand
 Start-DevWindow -WorkingDirectory $frontendPath `
     -Command "npm.cmd run dev"
 
 Write-Host "Backend:  http://localhost:8000"
 Write-Host "Frontend: http://localhost:5173"
-Write-Host "Backend database: local SQLite (backend\jobgap.db); the .env DATABASE_URL is overridden for this development run."
+Write-Host "Backend database: PostgreSQL from backend\.env"
